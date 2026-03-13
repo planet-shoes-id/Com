@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLANET SHOES ID | Official Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #0095f6;
+            color: white;
+            border-radius: 50%;
+            width: 14px;
+            height: 14px;
+            font-size: 8px;
+            margin-left: 4px;
+            vertical-align: middle;
+        }
+
+        @keyframes kelap-kelip {
+            0% { background-color: #ef4444; box-shadow: 0 0 5px #ef4444; }
+            50% { background-color: #b91c1c; box-shadow: 0 0 20px #ef4444; }
+            100% { background-color: #ef4444; box-shadow: 0 0 5px #ef4444; }
+        }
+        .btn-promo-blink {
+            animation: kelap-kelip 1s infinite;
+            color: white !important;
+        }
+
+        .carousel-container {
+            position: relative;
+            height: 350px;
+            overflow: hidden;
+            background-color: #000;
+        }
+        @media (min-width: 768px) {
+            .carousel-container { height: 600px; }
+        }
+        .carousel-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            background-size: cover;
+            background-position: center;
+        }
+        .carousel-slide.active { opacity: 1; }
+
+        .modal-active {
+            display: flex !important;
+            animation: fadeIn 0.3s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .scrolling-wrapper {
+            height: 340px;
+            overflow: hidden;
+            position: relative;
+        }
+        .scrolling-content {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            animation: smoothScroll 20s linear infinite;
+        }
+        @keyframes smoothScroll {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50%); }
+        }
+
+        .nav-link.active {
+            color: #002B7F;
+            border-bottom: 2px solid #002B7F;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900">
+
+    <!-- Bar Promo Atas -->
+    <div class="bg-[#002B7F] text-white text-[10px] md:text-xs py-2 px-4 text-center font-bold uppercase tracking-widest">
+        JUALAN GUDANG LEBARAN - DISKON HINGGA 70% <span class="ml-2 underline cursor-pointer">LIHAT SEMUA</span>
+    </div>
+
+    <!-- Navigasi Header -->
+    <header class="sticky top-0 z-50 bg-white border-b border-gray-100 shadow-sm">
+        <div class="container mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <i class="fa-solid fa-bars text-xl cursor-pointer md:hidden"></i>
+                <div class="flex items-center">
+                    <div class="text-xl font-black italic tracking-tighter text-[#002B7F] uppercase cursor-pointer" onclick="showPage('home')">PLANET SHOES ID</div>
+                    <span class="verified-badge"><i class="fa-solid fa-check"></i></span>
+                </div>
+                <nav class="hidden md:flex items-center gap-4 ml-6">
+                    <button onclick="showPage('home')" id="nav-home" class="nav-link text-[10px] font-black uppercase tracking-widest">Beranda</button>
+                    <button onclick="showPage('wanita')" id="nav-wanita" class="nav-link text-[10px] font-black uppercase tracking-widest">Wanita</button>
+                    <button class="nav-link text-[10px] font-black uppercase tracking-widest">Pria</button>
+                </nav>
+            </div>
+            <div class="flex items-center gap-4">
+                <i class="fa-solid fa-magnifying-glass text-xl cursor-pointer"></i>
+                <div class="relative cursor-pointer">
+                    <i class="fa-solid fa-cart-shopping text-xl"></i>
+                    <span class="absolute -top-2 -right-2 bg-red-600 text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HALAMAN BERANDA -->
+    <div id="page-home">
+        <section class="carousel-container" id="heroCarousel"></section>
+
+        <main class="container mx-auto px-4 py-10">
+            <!-- NAVIGASI TAMBAHAN -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+                <button onclick="showPage('promo')" class="btn-promo-blink px-5 py-3 rounded-sm text-[10px] font-black uppercase tracking-[0.2em] shadow-lg">PROMO 75% OFF</button>
+                <button onclick="showPage('wanita')" class="bg-gray-100 hover:bg-gray-200 px-5 py-3 rounded-sm text-[10px] font-black uppercase tracking-[0.2em]">ALL PRODUCT</button>
+                <button onclick="showPage('oncloud')" class="bg-[#002B7F] text-white px-5 py-3 rounded-sm text-[10px] font-black uppercase tracking-[0.2em]">ON CLOUD</button>
+                <button onclick="showPage('wanita')" class="bg-gray-100 hover:bg-gray-200 px-5 py-3 rounded-sm text-[10px] font-black uppercase tracking-[0.2em]">SHOES</button>
+            </div>
+
+            <!-- DAFTAR HARGA LIVE PROMO -->
+            <div class="mb-16 bg-gray-50 border-2 border-dashed border-[#002B7F] p-6 md:p-10 rounded-sm">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl md:text-3xl font-black text-red-600 uppercase italic tracking-tighter">LIVE PROMO SPECIAL 75% OFF</h2>
+                    <p class="text-[10px] font-black text-[#002B7F] uppercase tracking-widest mt-1">100% ORIGINAL AUTHENTICITY LEVELS</p>
+                    <div class="w-20 h-1 bg-red-600 mx-auto mt-2"></div>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 shadow-sm border border-gray-100 flex flex-col items-center">
+                        <span class="text-[10px] font-black text-green-600 uppercase tracking-widest mb-1">ORIGINAL GRADE A+</span>
+                        <h3 class="text-lg font-black uppercase italic mb-2">SKECHERS</h3>
+                        <span class="text-xl font-black text-red-600">IDR 255.000</span>
+                    </div>
+                    <div class="bg-white p-6 shadow-sm border border-gray-100 flex flex-col items-center">
+                        <span class="text-[10px] font-black text-green-600 uppercase tracking-widest mb-1">OFFICIAL STORE AUTHENTIC</span>
+                        <h3 class="text-lg font-black uppercase italic mb-2">NIKE <i class="fa-solid fa-check-circle text-blue-500 ml-1"></i></h3>
+                        <span class="text-xl font-black text-[#002B7F]">IDR 555k - 999k</span>
+                    </div>
+                    <div class="bg-white p-6 shadow-sm border border-gray-100 flex flex-col items-center">
+                        <span class="text-[10px] font-black text-green-600 uppercase tracking-widest mb-1">PREMIUM ORIGINAL QUALITY</span>
+                        <h3 class="text-lg font-black uppercase italic mb-2">ON CLOUD</h3>
+                        <span class="text-xl font-black text-[#002B7F]">IDR 499k - 799k</span>
+                    </div>
+                    <div class="bg-white p-6 shadow-sm border border-gray-100 flex flex-col items-center">
+                        <span class="text-[10px] font-black text-green-600 uppercase tracking-widest mb-1">AUTHENTIC NEW ARRIVAL</span>
+                        <h3 class="text-lg font-black uppercase italic mb-2">ADIDAS</h3>
+                        <span class="text-xl font-black text-gray-300 italic uppercase">Cek Katalog</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between mb-8">
+                <h1 class="text-2xl font-black uppercase tracking-tighter italic border-l-4 border-[#002B7F] pl-4">Koleksi Terlaris</h1>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="home-featured"></div>
+
+            <!-- Live Sales Feed & Locations -->
+            <div class="mt-20 grid lg:grid-cols-2 gap-8">
+                <div class="bg-[#002B7F] text-white p-8 rounded-sm shadow-2xl h-[500px] flex flex-col">
+                    <div class="flex items-center justify-between border-b border-white/20 pb-4 mb-4">
+                        <h2 class="text-lg font-black uppercase italic tracking-tighter">Live Sales Feed</h2>
+                        <span class="flex items-center gap-2 text-[10px] font-black bg-red-600 px-3 py-1 rounded-full"><span class="w-2 h-2 bg-white rounded-full animate-pulse"></span> LIVE</span>
+                    </div>
+                    <div class="scrolling-wrapper flex-grow">
+                        <div id="transactionScroll" class="scrolling-content text-[10px]">
+                            <!-- Transaksi palsu akan di-generate oleh JS -->
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-4 h-full">
+                    <div class="bg-green-50 border border-green-200 p-6 rounded-sm flex items-center gap-6">
+                        <i class="fa-solid fa-shield-halved text-green-600 text-3xl"></i>
+                        <div>
+                            <h3 class="text-sm font-black uppercase italic tracking-tighter text-green-800">GARANSI 100% ORIGINAL</h3>
+                            <p class="text-[10px] font-medium text-green-700 uppercase">Jika palsu, uang kembali 10x lipat.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Grid Lokasi Gudang Live Maps -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white border border-gray-200 p-3 rounded-sm shadow-md">
+                            <h3 class="text-[10px] font-black uppercase mb-2 px-2">Gudang Bali Galeria</h3>
+                            <div class="w-full h-40 bg-gray-200 rounded-sm overflow-hidden mb-3">
+                                <iframe 
+                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3943.916848243452!2d115.18873031110057!3d-8.700388791315808!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd2406804561845%3A0x89e2730626354f9d!2sMall%20Bali%20Galeria!5e0!3m2!1sid!2sid!4v1715456200000!5m2!1sid!2sid" 
+                                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                                </iframe>
+                            </div>
+                            <p class="text-[9px] text-gray-500 uppercase px-2 mb-2 italic leading-tight">Mall Bali Galeria LT.I, Kuta, Bali</p>
+                        </div>
+                        <div class="bg-white border border-gray-200 p-3 rounded-sm shadow-md">
+                            <h3 class="text-[10px] font-black uppercase mb-2 px-2">Beachwalk Shopping Center</h3>
+                            <div class="w-full h-40 bg-gray-200 rounded-sm overflow-hidden mb-3">
+                                <iframe 
+                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3943.8340798132966!2d115.16684787593256!3d-8.716805191332497!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd246bc6ec60b0d%3A0x7d2f974864459461!2sBeachwalk%20Shopping%20Center!5e0!3m2!1sid!2sid!4v1715456300000!5m2!1sid!2sid" 
+                                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                                </iframe>
+                            </div>
+                            <p class="text-[9px] text-gray-500 uppercase px-2 mb-2 italic leading-tight">Jl. Raya Kuta level 2, Kuta, Kabupaten Badung, Bali 80361</p>
+                        </div>
+                    </div>
+
+                    <!-- BAGIAN KUALITAS & JAMINAN -->
+                    <div class="bg-gray-50 border border-gray-200 p-6 mt-4 rounded-sm">
+                        <h2 class="text-sm font-black uppercase italic tracking-tighter text-[#002B7F] mb-4">Kualitas Tanpa Kompromi, Keaslian Terjamin! 🛡️</h2>
+                        <div class="space-y-4">
+                            <div class="flex gap-3">
+                                <i class="fa-solid fa-certificate text-blue-500 mt-1"></i>
+                                <div>
+                                    <h4 class="text-[10px] font-black uppercase">100% Authentic Guaranteed</h4>
+                                    <p class="text-[9px] text-gray-600 leading-tight">Produk yang kamu terima dijamin keasliannya. No tipu-tipu, no KW! Jaminan produk asli hanya di @planet_shoes.id.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-3">
+                                <i class="fa-solid fa-magnifying-glass-chart text-blue-500 mt-1"></i>
+                                <div>
+                                    <h4 class="text-[10px] font-black uppercase">Quality Check Ketat</h4>
+                                    <p class="text-[9px] text-gray-600 leading-tight">Setiap pasang sepatu melewati proses inspeksi manual sebelum pengiriman untuk memastikan tidak ada cacat sedikitpun.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-3">
+                                <i class="fa-solid fa-box-open text-blue-500 mt-1"></i>
+                                <div>
+                                    <h4 class="text-[10px] font-black uppercase">Secure & Safe Delivery</h4>
+                                    <p class="text-[9px] text-gray-600 leading-tight">Double box packing aman dan rapi agar kotak serta sepatu sampai dalam kondisi prima (BNIB) di depan rumah kamu.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-[9px] font-bold italic mt-4 text-[#002B7F]">Jangan ragu lagi, melangkah pasti dengan produk original hanya dari Planet Shoes. Your Style, Our Priority. 🚀</p>
+                    </div>
+
+                    <!-- Footer Info -->
+                    <div class="bg-gray-100 p-6 rounded-sm text-center">
+                        <p class="text-[9px] font-black uppercase text-gray-400 tracking-widest">© 2024 PLANET SHOES ID - OFFICIAL AUTHENTIC DISTRIBUTOR</p>
+                    </div>
+
+                    <!-- Additional Banner/Image (Updated with new document photo) -->
+                    <div class="mt-4 w-full">
+                        <a href="https://freeimage.host/i/qaEqTS2" target="_blank" class="block w-full overflow-hidden rounded-sm shadow-lg border border-gray-200">
+                            <img src="https://iili.io/qaEqTS2.md.png" alt="Planet Shoes Document/Banner" class="w-full h-auto object-cover hover:scale-105 transition-transform duration-500">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- HALAMAN ON CLOUD -->
+    <div id="page-oncloud" class="hidden">
+        <div class="bg-[#002B7F] py-12 text-center text-white border-b-4 border-yellow-400">
+            <h1 class="text-4xl md:text-5xl font-black uppercase italic tracking-tighter">ON CLOUD COLLECTION</h1>
+            <p class="text-xs font-black uppercase tracking-[0.4em] mt-2 opacity-80">Premium Authentic Quality • Special Price IDR 499.000</p>
+            <button onclick="showPage('home')" class="mt-6 inline-flex items-center gap-2 bg-white text-[#002B7F] px-6 py-2 rounded-full font-black uppercase text-[10px] tracking-widest hover:bg-gray-100 transition-colors">
+                <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+            </button>
+        </div>
+        <main class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 md:gap-6" id="galeri-oncloud">
+                <!-- Foto On Cloud akan di-generate di sini -->
+            </div>
+        </main>
+    </div>
+
+    <!-- HALAMAN WANITA -->
+    <div id="page-wanita" class="hidden">
+        <div class="bg-gray-50 py-10 border-b border-gray-200 text-center">
+            <h1 class="text-4xl font-black uppercase italic tracking-tighter text-[#002B7F]">ALL PRODUCTS</h1>
+            <button onclick="showPage('home')" class="mt-4 inline-flex items-center gap-2 bg-[#002B7F] text-white px-6 py-2 rounded-full font-black uppercase text-[10px] tracking-widest hover:bg-blue-900 transition-colors">
+                <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+            </button>
+        </div>
+        <main class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6" id="galeri-wanita"></div>
+        </main>
+    </div>
+
+    <!-- HALAMAN PROMO 75% -->
+    <div id="page-promo" class="hidden">
+        <div class="bg-red-600 py-10 border-b border-red-700 text-center text-white">
+            <h1 class="text-4xl md:text-6xl font-black uppercase italic tracking-tighter">PROMO GILA 75%</h1>
+            <p class="text-[10px] font-black uppercase tracking-[0.5em] mt-2">Skechers Elite Only: IDR 255.000</p>
+            <button onclick="showPage('home')" class="mt-6 inline-flex items-center gap-2 bg-white text-red-600 px-6 py-2 rounded-full font-black uppercase text-[10px] tracking-widest hover:bg-gray-100 transition-colors">
+                <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+            </button>
+        </div>
+        <main class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4" id="galeri-promo-36"></div>
+        </main>
+    </div>
+
+    <!-- Modal Detail Produk -->
+    <div id="productModal" class="fixed inset-0 z-[100] hidden bg-black/95 items-center justify-center p-4 backdrop-blur-md">
+        <div class="bg-white w-full max-w-5xl max-h-[95vh] overflow-y-auto relative rounded-sm flex flex-col md:flex-row shadow-2xl">
+            <button onclick="closeProductModal()" class="absolute top-4 right-4 z-[110] bg-white w-10 h-10 rounded-full flex items-center justify-center shadow-lg"><i class="fa-solid fa-xmark text-xl"></i></button>
+            <div class="w-full md:w-1/2 p-4 md:p-8 bg-gray-50 flex items-center justify-center">
+                <img id="modalImg" src="" class="max-w-full max-h-[450px] object-contain">
+            </div>
+            <div class="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
+                <div class="mb-2">
+                    <span class="bg-[#002B7F] text-white px-2 py-1 text-[9px] font-bold uppercase tracking-widest">Premium Quality</span>
+                </div>
+                <h2 id="modalTitle" class="text-3xl font-black uppercase italic tracking-tighter mb-4">On Cloud X-Series</h2>
+                <div class="flex items-baseline gap-4 mb-6">
+                    <span id="modalPrice" class="text-3xl font-black text-red-600">IDR 499.000</span>
+                    <span class="text-sm text-gray-400 line-through">IDR 2.450.000</span>
+                </div>
+                <div class="mb-8">
+                    <h4 class="text-[10px] font-black uppercase mb-3 text-gray-400">Pilih Warna:</h4>
+                    <div class="flex gap-2">
+                        <div class="w-8 h-8 rounded-full bg-black border-2 border-white shadow-md cursor-pointer"></div>
+                        <div class="w-8 h-8 rounded-full bg-gray-200 border-2 border-white shadow-md cursor-pointer"></div>
+                        <div class="w-8 h-8 rounded-full bg-blue-900 border-2 border-white shadow-md cursor-pointer"></div>
+                    </div>
+                </div>
+                <a href="https://planet-shoes-id.github.io/.co/" target="_blank" class="w-full bg-red-600 text-white py-5 font-black uppercase text-sm tracking-[0.3em] text-center block hover:bg-red-700 transition-colors">Check Out Sekarang</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const onCloudImages = [
+            "https://iili.io/qaalpkJ.md.jpg", "https://iili.io/qaalm7a.md.jpg", "https://iili.io/qaaltrF.md.jpg", 
+            "https://iili.io/qaalZ11.md.jpg", "https://iili.io/qaa0F1t.md.jpg", "https://iili.io/qaa0KrX.md.jpg", 
+            "https://iili.io/qaa0B7s.md.jpg", "https://iili.io/qaa0CkG.md.jpg", "https://iili.io/qaa0zhl.md.jpg", 
+            "https://iili.io/qaa0IQ2.md.jpg", "https://iili.io/qaa0uBS.md.jpg", "https://iili.io/qaa0R49.md.jpg", 
+            "https://iili.io/qaa0cpj.md.jpg", "https://iili.io/qaa00Tx.md.jpg", "https://iili.io/qaa01hQ.md.jpg", 
+            "https://iili.io/qaa0EQV.md.jpg", "https://iili.io/qaa0VEP.md.jpg", "https://iili.io/qaa0h3F.md.jpg", 
+            "https://iili.io/qaa0eTv.md.jpg", "https://iili.io/qaa0kjR.md.jpg", "https://iili.io/qaa0SCN.md.jpg", 
+            "https://iili.io/qaa0UGI.md.jpg", "https://iili.io/qaa043X.md.jpg", "https://iili.io/qaa06an.md.jpg", 
+            "https://iili.io/qaa0iyG.md.jpg", "https://iili.io/qaa0Qj4.md.jpg", "https://iili.io/qaa0Dn2.md.jpg", 
+            "https://iili.io/qaa0bGS.md.jpg", "https://iili.io/qaa0yF9.md.jpg", "https://iili.io/qaa1H8u.md.jpg", 
+            "https://iili.io/qaa12uj.md.jpg", "https://iili.io/qaa13wx.md.jpg", "https://iili.io/qaa1qMB.md.jpg", 
+            "https://iili.io/qaa1B6P.md.jpg", "https://iili.io/qaa1ocF.md.jpg", "https://iili.io/qaa1x8g.md.jpg", 
+            "https://iili.io/qaa1I9a.md.jpg", "https://iili.io/qaa1uwv.md.jpg", "https://iili.io/qaa1AtR.md.jpg", 
+            "https://iili.io/qaa15np.md.jpg", "https://iili.io/qaa17MN.md.jpg", "https://iili.io/qaa1YPI.md.jpg", 
+            "https://iili.io/qaa1lcX.md.jpg", "https://iili.io/qaa10Sn.md.jpg", "https://iili.io/qaa1E9s.md.jpg", 
+            "https://iili.io/qaadweR.md.jpg", "https://iili.io/qaadkXI.md.jpg", "https://iili.io/qaa1Xol.md.jpg", 
+            "https://iili.io/qaadkXI.md.jpg", "https://iili.io/qaad4dG.md.jpg", "https://iili.io/qaadj5v.md.jpg", 
+            "https://iili.io/qaad67f.md.jpg", "https://iili.io/qaadPe4.md.jpg", "https://iili.io/qaadhdJ.md.jpg", 
+            "https://iili.io/qaadQXS.md.jpg", "https://iili.io/qaadPe4.md.jpg", "https://iili.io/qaadU1n.md.jpg", 
+            "https://iili.io/qaadb1e.jpg", "https://iili.io/qaadLI2.jpg", "https://iili.io/qaadydb.jpg", 
+            "https://iili.io/qaa297j.jpg", "https://iili.io/qaadDB9.jpg", "https://iili.io/qaa2JmQ.md.jpg", 
+            "https://iili.io/qaa22IV.jpg", "https://iili.io/qaadmru.jpg", "https://iili.io/qaa2SjV.jpg", 
+            "https://iili.io/qaa2UZB.jpg", "https://iili.io/qaa266F.jpg", "https://iili.io/qaa2kyx.jpg", 
+            "https://iili.io/qaa28TQ.jpg", "https://iili.io/qaa24G1.md.jpg"
+        ];
+
+        const heroImages = [
+            "https://iili.io/qa7i5MB.md.jpg", "https://iili.io/qa7iRnV.md.jpg", "https://iili.io/qa7iIuj.jpg", "https://iili.io/qa7i76P.md.jpg",
+            "https://iili.io/qa7i19a.md.jpg", "https://iili.io/qa7iEAJ.md.jpg", "https://iili.io/qa7ihPI.md.jpg", "https://iili.io/qa7iNcX.md.jpg",
+            "https://iili.io/qa7ik9s.jpg", "https://iili.io/qa7ivAG.jpg", "https://iili.io/qaBdwAl.jpg", "https://iili.io/qaBdvV9.md.webp", "https://iili.io/qaBdUKu.md.jpg"
+        ];
+
+        function initHeroCarousel() {
+            const container = document.getElementById('heroCarousel');
+            heroImages.forEach((src, idx) => {
+                const slide = document.createElement('div');
+                slide.className = `carousel-slide ${idx === 0 ? 'active' : ''}`;
+                slide.style.backgroundImage = `url('${src}')`;
+                container.appendChild(slide);
+            });
+            let current = 0;
+            const slides = container.querySelectorAll('.carousel-slide');
+            setInterval(() => {
+                slides[current].classList.remove('active');
+                current = (current + 1) % slides.length;
+                slides[current].classList.add('active');
+            }, 4000);
+        }
+
+        function showPage(page) {
+            ['home', 'wanita', 'promo', 'oncloud'].forEach(p => {
+                const el = document.getElementById(`page-${p}`);
+                if (el) el.classList.add('hidden');
+            });
+            const target = document.getElementById(`page-${page}`);
+            if (target) target.classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        function generateGaleri(containerId, images, price, titlePrefix) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = '';
+            images.forEach((src, idx) => {
+                const div = document.createElement('div');
+                div.className = "group cursor-pointer bg-white border border-gray-100 rounded-sm overflow-hidden shadow-sm";
+                div.onclick = () => openProductModal(src, `${titlePrefix} #${idx + 1}`, price);
+                div.innerHTML = `
+                    <div class="relative aspect-square overflow-hidden bg-gray-100 flex items-center justify-center">
+                        <img src="${src}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="text-[9px] font-black uppercase text-gray-500">${titlePrefix}</h3>
+                        <span class="text-xs font-black text-red-600 block">${price}</span>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function openProductModal(img, title, price) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalImg').src = img;
+            document.getElementById('modalPrice').innerText = price;
+            document.getElementById('productModal').classList.add('modal-active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.remove('modal-active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function generateLiveSales() {
+            const scroll = document.getElementById('transactionScroll');
+            const locations = ["Jakarta", "Surabaya", "Medan", "Bali", "Bandung", "Makassar"];
+            const items = ["Skechers Elite", "On Cloud X", "Nike Air Force", "Adidas Samba"];
+            for(let i=0; i<30; i++) {
+                const div = document.createElement('div');
+                div.className = "bg-white/5 p-3 rounded-sm flex items-center justify-between border-l-2 border-green-500";
+                div.innerHTML = `
+                    <span>Pesanan baru dari <b class="text-green-400">${locations[i%6]}</b></span>
+                    <span class="font-bold">${items[i%4]}</span>
+                `;
+                scroll.appendChild(div);
+            }
+            scroll.innerHTML += scroll.innerHTML;
+        }
+
+        window.onload = () => {
+            initHeroCarousel();
+            generateLiveSales();
+            generateGaleri('home-featured', onCloudImages.slice(0, 4), "IDR 499.000", "On Cloud");
+            generateGaleri('galeri-wanita', onCloudImages.slice(5, 17), "IDR 499.000", "Shoes");
+            generateGaleri('galeri-promo-36', onCloudImages.slice(10, 46), "IDR 255.000", "Promo Elite");
+            generateGaleri('galeri-oncloud', onCloudImages, "IDR 499.000", "On Cloud Premium");
+        };
+    </script>
+</body>
+</html>
+
